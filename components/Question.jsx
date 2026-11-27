@@ -4,10 +4,10 @@ import { useRef, useState } from "react";
 
 const NO_LABELS = ["Từ chối", "Chắc không?", "Em thử lại đi", "Nút này nhát lắm"];
 const NO_SPOTS = [
-  { x: 30, y: 14 },
-  { x: 70, y: 14 },
-  { x: 30, y: 86 },
-  { x: 70, y: 86 },
+  { x: 50, y: 8 },
+  { x: 4, y: 74 },
+  { x: 96, y: 74 },
+  { x: 50, y: 88 },
 ];
 
 export default function Question({ onAccept }) {
@@ -32,10 +32,10 @@ export default function Question({ onAccept }) {
     }
 
     const next = dodges + 1;
-    const spot = NO_SPOTS[next % NO_SPOTS.length];
+    const spot = NO_SPOTS[(next - 1) % NO_SPOTS.length];
     setNoPos({
-      x: spot.x + (Math.random() * 8 - 4),
-      y: spot.y + (Math.random() * 6 - 3),
+      x: spot.x,
+      y: spot.y,
     });
     setNoAbsolute(true);
     setDodges(next);
@@ -87,7 +87,13 @@ export default function Question({ onAccept }) {
               type="button"
               className={`btn-no ${noAbsolute ? "is-absolute" : ""} ${noGone ? "is-gone" : ""}`}
               style={{
-                ...(noAbsolute ? { left: `${noPos.x}%`, top: `${noPos.y}%` } : {}),
+                ...(noAbsolute
+                  ? {
+                      left: `${noPos.x}%`,
+                      top: `${noPos.y}%`,
+                      transform: `translate(${noPos.x === 50 ? "-50%" : noPos.x === 96 ? "-100%" : "0"}, ${noPos.y >= 70 ? "-100%" : "0"}) scale(var(--no-scale, 1))`,
+                    }
+                  : {}),
                 "--no-scale": Math.max(0.72, 1 - dodges * 0.06),
               }}
               onPointerDown={(event) => {
